@@ -1,19 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Truck, Phone, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Truck, Phone, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Fleet', href: '#fleet' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'Contact', href: '#contact' },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Fleet", href: "#fleet" },
+  { label: "Why Us", href: "#why-us" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -23,14 +24,14 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [open]);
 
@@ -40,34 +41,50 @@ export function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled ? 'py-2' : 'py-4'
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        scrolled ? "py-2" : "py-4",
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={cn(
-            'flex items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 sm:px-6',
+            "flex items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 sm:px-6",
             scrolled
-              ? 'glass-strong border-border/60 shadow-premium'
-              : 'border-transparent bg-transparent'
+              ? "glass-strong border-border/60 shadow-premium"
+              : "border-transparent bg-transparent",
           )}
         >
-          <Link href="#home" className="group flex items-center gap-2.5">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue to-brand-sky text-white shadow-glow transition-transform duration-300 group-hover:scale-105">
-              <Truck className="h-5 w-5" />
-              <span className="absolute -inset-1 rounded-xl bg-brand-blue/20 blur-md transition-opacity duration-300 group-hover:opacity-100 opacity-0" />
+          <Link
+            href="#home"
+            className="group flex items-center gap-2.5"
+            aria-label="SwiftRoute Logistics India home"
+          >
+            {/* Logo */}
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-blue to-brand-sky shadow-glow transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/logo.jpg"
+                alt="SwiftRoute Logistics India logo"
+                fill
+                priority
+                className="object-contain"
+                sizes="40px"
+              />
+
+              {/* Glow */}
+              <span className="absolute -inset-1 -z-10 rounded-xl bg-brand-blue/20 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
             </span>
+
+            {/* Brand */}
             <span className="flex flex-col leading-tight">
               <span className="font-display text-base font-bold tracking-tight text-brand-deep">
                 SwiftRoute
               </span>
+
               <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 Logistics India
               </span>
             </span>
           </Link>
-
           <nav className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <Link
@@ -80,7 +97,6 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href="tel:9845072631"
@@ -89,14 +105,17 @@ export function Navbar() {
               <Phone className="h-4 w-4" />
               98450 72631
             </a>
-            <Button asChild size="sm" className="group rounded-full shadow-glow">
+            <Button
+              asChild
+              size="sm"
+              className="group rounded-full shadow-glow"
+            >
               <Link href="#contact">
                 Get a Quote
                 <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </Button>
           </div>
-
           <button
             onClick={() => setOpen((v) => !v)}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white/70 text-brand-deep lg:hidden"

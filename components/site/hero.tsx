@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-36 lg:pt-40 lg:pb-28"
+      className="relative overflow-hidden pt-32 pb-20 sm:pt-36 lg:pt-24 lg:pb-28"
     >
       {/* Background layers */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sky-50/60 via-white to-white" />
